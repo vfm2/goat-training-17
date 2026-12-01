@@ -73,7 +73,7 @@ requests). `branch-pr` then leaves the checkout on the scenario branch.
   "environments": ["codespaces", "docker", "fork"],
   "requiredTools": [{ "id": "node", "version": ">=20" }, { "id": "gh-aw", "for": "Exercise 3A" }],
   "scenario": [
-    { "type": "branch-pr", "from": "scenario/files", "branch": "scenario/pr-42-checkout-refactor",
+    { "type": "branch-pr", "from": "scenario/files", "branch": "scenario/pr-42-checkout-refactor-1",
       "commit": "Checkout refactor: represent order totals as Money",
       "title": "Checkout refactor", "body": "scenario/PR_BODY.md" }
   ],
