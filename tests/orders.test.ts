@@ -17,7 +17,7 @@ describe("checkout", () => {
 
     expect(order.subtotalCents).toBe(159800);
     expect(order.taxCents).toBe(12784);
-    expect(order.totalCents).toBe(172584);
+    expect(order.total).toEqual({ amountCents: 172584, currency: "USD" });
     expect(getOrder(order.id)).toEqual(order);
   });
 
