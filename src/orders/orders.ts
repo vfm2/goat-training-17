@@ -2,7 +2,7 @@ import { getPhone } from "../catalog/phones";
 import { reserve } from "../inventory/inventory";
 import { getPlan, isCompatible } from "../plans/plans";
 import { NotFoundError, ValidationError } from "../shared/errors";
-import { percentOf } from "../shared/money";
+import { money, percentOf, type Money } from "../shared/money";
 
 export const SALES_TAX_RATE = 0.08;
 
@@ -31,7 +31,7 @@ export interface Order {
   lines: OrderLine[];
   subtotalCents: number;
   taxCents: number;
-  totalCents: number;
+  total: Money;
   status: "placed";
   createdAt: string;
 }
@@ -83,7 +83,7 @@ export function checkout(request: CheckoutRequest): Order {
     lines,
     subtotalCents,
     taxCents,
-    totalCents: subtotalCents + taxCents,
+    total: money(subtotalCents + taxCents),
     status: "placed",
     createdAt: new Date().toISOString(),
   };
